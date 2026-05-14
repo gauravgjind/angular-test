@@ -1,0 +1,39 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <article class="card" [attr.aria-busy]="vm.status === 'loading'">
+    <div class="card__glow" aria-hidden="true"></div>
+
+    <header class="card__header">
+      <span class="card__badge">Live countdown</span>
+      <h2 class="card__title">Deadline</h2>
+      <p class="card__subtitle">Server snapshot, then one update per second — drift-corrected.</p>
+    </header>
+
+    <div *ngIf="vm.status === 'loading'" class="state state--loading">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Fetching deadline…</span>
+    </div>
+
+    <div *ngIf="vm.status === 'error'" class="state state--error" role="alert">
+      <span class="state__icon" aria-hidden="true">!</span>
+      <p>{{ vm.message }}</p>
+    </div>
+
+    <div *ngIf="vm.status === 'live'" class="state state--live">
+      <p
+        class="live-line"
+        id="deadline-live"
+        aria-live="polite"
+        [class.live-line--done]="vm.secondsLeft === 0"
+      >
+        <span class="live-line__prefix">Seconds left to deadline:</span>
+        <span class="live-line__value">{{ vm.secondsLeft | number }}</span>
+      </p>
+      <p class="hint" *ngIf="vm.secondsLeft > 0">
+        Elapsed time is measured with a monotonic clock so the countdown stays accurate.
+      </p>
+      <p class="hint hint--done" *ngIf="vm.secondsLeft === 0">The deadline has been reached.</p>
+      <p class="hint">
+Prepared by Gaurav Prajapati      </p>
+    </div>
+  </article>
+</ng-container>
